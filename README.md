@@ -156,7 +156,7 @@ POST /api/orders
 
 ## Postman Collection
 
-Import the `postman_collection.json` file into Postman to test all APIs. The collection uses a `baseUrl` variable set to `http://localhost:3000`.
+Import the `postman_collection.json` file into Postman to test all APIs. The collection uses a `baseUrl` variable set to `http://localhost:3000`. This collection has data for directely testing
 
 ## Database Backup
 
