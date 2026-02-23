@@ -86,7 +86,7 @@ out
 .nuxt
 dist
 
-.claude
+.claude/
 
 # Gatsby files
 .cache/
