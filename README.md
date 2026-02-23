@@ -20,14 +20,14 @@ A backend system built with Node.js (Express.js), MySQL, and Sequelize ORM to ma
 ## Prerequisites
 
 - Node.js (v18 or higher)
-- MySQL server (or Docker with MySQL container)
+- Docker (for running MySQL container)
 
 ## Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Harshsharma1712/order-management-backend.git
 cd order-management-backend
 ```
 
@@ -37,7 +37,33 @@ cd order-management-backend
 npm install
 ```
 
-### 3. Environment configuration
+### 3. Start MySQL using Docker
+
+Run a MySQL container:
+
+```bash
+docker run --name mysql-order-db -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=order_db -p 3306:3306 -d mysql:8
+```
+
+This will start a MySQL 8 container with:
+- Root password: `root`
+- Database `order_db` created automatically
+- Port `3306` exposed to localhost
+
+To check if the container is running:
+
+```bash
+docker ps
+```
+
+To stop/start the container later:
+
+```bash
+docker stop mysql-order-db
+docker start mysql-order-db
+```
+
+### 4. Environment configuration
 
 Copy the sample environment file and update it with your database credentials:
 
@@ -57,23 +83,17 @@ DB_DIALECT=mysql
 PORT=3000
 ```
 
-### 4. Database setup
+### 5. Database setup
 
-Make sure your MySQL server is running. Create the database:
+The database `order_db` is already created by the Docker container. Tables will be automatically created/synced when the server starts.
 
-```sql
-CREATE DATABASE order_db;
-```
-
-Alternatively, import the provided database backup:
+Alternatively, you can import the provided database backup:
 
 ```bash
-mysql -u root -p order_db < database_backup.sql
+docker exec -i mysql-order-db mysql -u root -proot order_db < database_backup.sql
 ```
 
-Tables will be automatically created/synced when the server starts.
-
-### 5. Run the project
+### 6. Run the project
 
 ```bash
 # Production
